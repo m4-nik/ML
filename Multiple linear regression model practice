@@ -1,0 +1,10 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+df = pd.read_csv("houses.txt", header=None)
+print (df)
+data = df.to_numpy()
+X_train = data[:, 0:4]
+y_train = data[:, 4]
+print(X_train.shape, y_train.shape)
+print(X_train[0], y_train[0])
