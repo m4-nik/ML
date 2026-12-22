@@ -2,17 +2,40 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 df = pd.read_csv("houses.txt", header=None)
-print (df)
 data = df.to_numpy()
 X_train = data[:, 0:4]
 y_train = data[:, 4]
-print(X_train.shape, y_train.shape)
 
 mean = np.mean(X_train, axis=0)
 std = np.std(X_train, axis = 0)
 numerator = X_train - mean 
 denominator = std
 X_scaled = numerator / denominator
-print(np.mean(X_scaled, axis=0))
-print(np.std(X_scaled, axis=0))
+# print(np.mean(X_scaled, axis=0)) 
+# mean should be equivalent to 0 (extremly small values acceptable)
+# print(np.std(X_scaled, axis=0))
+# std should be one only
+
+def dot_product(X, w, b):
+  f_x = np.dot(X,w) + b
+  return f_x
+
+w_test = np.array([1, 1, 1, 1])
+b_test = 362
+
+f_x = dot_product(X_scaled, w_test, b_test)
+# print (f_x)
+
+def cost_function(x, y, w, b):
+  m = x.shape[0]
+  f_x = np.dot(x, w) + b
+  total = 0
+  for i in range(m):
+    total = total + (f_x[i] - y[i]) ** 2
+  return total / (2 * m)
+
+print (cost_function(X_scaled, y_train, w_test, b_test))
+  
+
+
 
