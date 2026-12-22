@@ -7,4 +7,12 @@ data = df.to_numpy()
 X_train = data[:, 0:4]
 y_train = data[:, 4]
 print(X_train.shape, y_train.shape)
-print(X_train[0], y_train[0])
+
+mean = np.mean(X_train, axis=0)
+std = np.std(X_train, axis = 0)
+numerator = X_train - mean 
+denominator = std
+X_scaled = numerator / denominator
+print(np.mean(X_scaled, axis=0))
+print(np.std(X_scaled, axis=0))
+
