@@ -86,7 +86,8 @@ plt.ylabel("Cost function")
 plt.title("Learning Curve for Multilinear Regression Model")
 plt.show()
 # the loop was ran 1000 times
-# the model converges near around step 50 only
+# the model converges near around 200 steps
+
 
 # s9 - real life prediction using a desired data
 new_house = np.array([1200, 3, 1, 40])
