@@ -1,21 +1,26 @@
+#s1 - importing
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+
+#s2 - load data
 df = pd.read_csv("houses.txt", header=None)
 data = df.to_numpy()
 X_train = data[:, 0:4]
 y_train = data[:, 4]
 
+#s3 - scaling
 mean = np.mean(X_train, axis=0)
 std = np.std(X_train, axis = 0)
-numerator = X_train - mean 
+numerator = X_train - mean
 denominator = std
 X_scaled = numerator / denominator
-# print(np.mean(X_scaled, axis=0)) 
+# print(np.mean(X_scaled, axis=0))
 # mean should be equivalent to 0 (extremly small values acceptable)
 # print(np.std(X_scaled, axis=0))
 # std should be one only
 
+#s4 - model function
 def dot_product(X, w, b):
   f_x = np.dot(X,w) + b
   return f_x
@@ -24,8 +29,9 @@ w_test = np.array([1, 1, 1, 1])
 b_test = 362
 
 f_x = dot_product(X_scaled, w_test, b_test)
-# print (f_x)
+#print (f_x)
 
+#s5 - cost function
 def cost_function(x, y, w, b):
   m = x.shape[0]
   f_x = np.dot(x, w) + b
@@ -33,9 +39,59 @@ def cost_function(x, y, w, b):
   for i in range(m):
     total = total + (f_x[i] - y[i]) ** 2
   return total / (2 * m)
+#print (cost_function(X_scaled, y_train, w_test, b_test))
 
-print (cost_function(X_scaled, y_train, w_test, b_test))
+#s6 - slope
+def slope(x, y, w, b):
+  m = x.shape[0]
+  n = x.shape[1]
+  dj_dw = np.zeros(n)
+  dj_db = 0
+  f_x = 0
+  error = 0
+  f_x = np.dot(x, w) + b
+  for i in range(m):
+    error = f_x[i] - y[i]
+    dj_db = dj_db + error
+    for j in range(n):
+      dj_dw[j] = dj_dw[j] + error * x[i,j]
+  dj_dw = dj_dw / m
+  dj_db = dj_db / m
+  return dj_dw, dj_db
+
+w = np.zeros(4)
+b = 0
+alpha = 0.1
+
+#s7 - loop
+def loop (x, y, w, b, alpha):
+  J_history = []
+  for k in range(1000):
+    dj_dw, dj_db = slope(x, y, w, b)
+    w = w - alpha * dj_dw
+    b = b - alpha * dj_db 
+    J = cost_function(x, y, w, b)
+    J_history.append(J)
+  return (w,b,J_history)  
   
+w_final, b_final, J_history = loop(X_scaled, y_train, w, b, alpha)
+print(w_final, b_final)
+print (J_history[-1])
+
+
+#s8 - the learning curve
+plt.plot(J_history)
+plt.xlabel("No of iterations")
+plt.ylabel("Cost function")
+plt.title("Learning Curve for Multilinear Regression Model")
+plt.show()
+# the loop was ran 1000 times
+# the model converges near around step 50 only
+
+# s9 - real life prediction using a desired data
+new_house = np.array([1200, 3, 1, 40])
+scaled_house = (new_house - mean) / std
+print(dot_product(scaled_house, w_final, b_final))
 
 
 
